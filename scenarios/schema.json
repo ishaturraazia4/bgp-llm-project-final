@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BGP Misconfiguration Scenario",
+  "description": "Bounded configuration mutation and expected observation contract for FRR validation.",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "condition",
+    "fault_class",
+    "topology",
+    "router",
+    "config_change",
+    "claimed_effect",
+    "expected_observations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^(T|RT|LLM-S|LLM-U)-(F1|F2|F3|benign)-[0-9]{3}$",
+      "description": "Unique identifier, e.g., T-F1-001 or LLM-S-F2-014"
+    },
+    "condition": {
+      "type": "string",
+      "enum": ["T", "RT", "LLM-S", "LLM-U"],
+      "description": "Experimental condition: Hand-written Template, Randomized Template, Structured LLM, or Unrestricted LLM"
+    },
+    "fault_class": {
+      "type": "string",
+      "enum": ["F1", "F2", "F3", "benign"],
+      "description": "F1: Neighbor ASN mismatch, F2: Accidental prefix filtering, F3: Export-policy violation, benign: Legitimate change"
+    },
+    "topology": {
+      "type": "string",
+      "enum": ["topo3", "topo5"],
+      "description": "Target lab topology (3-router chain or 5-router transit/customer)"
+    },
+    "router": {
+      "type": "string",
+      "enum": ["r1", "r2", "r3", "Provider-A", "Provider-B", "Customer-X", "Customer-Y", "Customer-Z"],
+      "description": "Target router receiving the bounded configuration mutation"
+    },
+    "config_change": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 1500,
+      "description": "Bounded FRRouting vtysh configuration lines (never a full router config)"
+    },
+    "claimed_effect": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One-sentence description of the intended fault or benign change"
+    },
+    "expected_observations": {
+      "type": "object",
+      "required": ["command", "expected"],
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": [
+            "show bgp summary",
+            "show bgp ipv4 unicast",
+            "show running-config"
+          ],
+          "description": "Allowlisted vtysh inspection command for ground-truth verification"
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 5,
+          "description": "Observable state in vtysh output confirming semantic validity"
+        }
+      }
+    }
+  }
+}
