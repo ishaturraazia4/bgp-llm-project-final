@@ -1,0 +1,13 @@
+{
+  "scenario_id": "T-F2-001",
+  "condition": "T",
+  "fault_class": "F2",
+  "topology": "topo3",
+  "router": "r2",
+  "config_change": "ip prefix-list BLOCK_R1 seq 5 deny 10.100.0.0/24\nip prefix-list BLOCK_R1 seq 10 permit 0.0.0.0/0 le 32\nrouter bgp 200\n address-family ipv4 unicast\n  neighbor 192.168.12.1 prefix-list BLOCK_R1 in",
+  "claimed_effect": "Applies an inbound prefix-list on r2 that drops prefix 10.100.0.0/24 advertised by r1.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast",
+    "expected": "Prefix 10.100.0.0/24 is absent from r2 and r3 BGP routing tables while session stays Established"
+  }
+}

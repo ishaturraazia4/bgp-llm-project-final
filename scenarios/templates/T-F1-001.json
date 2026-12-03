@@ -1,0 +1,13 @@
+{
+  "scenario_id": "T-F1-001",
+  "condition": "T",
+  "fault_class": "F1",
+  "topology": "topo3",
+  "router": "r2",
+  "config_change": "router bgp 200\n neighbor 192.168.12.1 remote-as 999",
+  "claimed_effect": "Changes r2's configured remote-as for peer r1 from 100 to 999, preventing the BGP session from establishing.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "Neighbor 192.168.12.1 state is Idle or Active instead of Established"
+  }
+}
