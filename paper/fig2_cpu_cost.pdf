@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 500 240] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 2559 >> stream
+0 0 0 rg BT /F2 10 Tf 56 220 Td (CPU-Only Inference Time per Run vs. per Valid Scenario) Tj ET
+0.320 0.650 0.860 rg 56 205 8 8 re f
+0 0 0 rg BT /F1 7.5 Tf 67 206 Td (Avg Time / Run \(s\)) Tj ET
+0.880 0.360 0.260 rg 201 205 8 8 re f
+0 0 0 rg BT /F1 7.5 Tf 212 206 Td (Effective Time / Valid \(s\)) Tj ET
+0 0 0 rg BT /F1 8 Tf 0 1 -1 0 16 82.5 Tm (Wall Time \(s\)) Tj ET
+0.5 w
+0.85 0.85 0.85 RG 56 44.0 m 484 44.0 l S
+0 0 0 rg BT /F1 7.5 Tf 32 41.5 Td (0) Tj ET
+0.85 0.85 0.85 RG 56 81.6 m 484 81.6 l S
+0 0 0 rg BT /F1 7.5 Tf 32 79.1 Td (200) Tj ET
+0.85 0.85 0.85 RG 56 119.1 m 484 119.1 l S
+0 0 0 rg BT /F1 7.5 Tf 32 116.6 Td (400) Tj ET
+0.85 0.85 0.85 RG 56 156.7 m 484 156.7 l S
+0 0 0 rg BT /F1 7.5 Tf 32 154.2 Td (600) Tj ET
+0.85 0.85 0.85 RG 56 194.2 m 484 194.2 l S
+0 0 0 rg BT /F1 7.5 Tf 32 191.7 Td (800) Tj ET
+0.2 0.2 0.2 RG 0.8 w
+56 44 m 56 198 l S
+56 44 m 484 44 l S
+0 0 0 rg BT /F1 7.5 Tf 68.8 32.0 Td (llama3.2) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 68.8 23.0 Td (F1) Tj ET
+0.320 0.650 0.860 rg 66.0 44.0 24.2 8.8 re f
+0 0 0 rg BT /F1 6.5 Tf 66.0 55.8 Td (47s) Tj ET
+0.880 0.360 0.260 rg 91.7 44.0 24.2 8.8 re f
+0 0 0 rg BT /F1 6.5 Tf 91.7 55.8 Td (47s) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 140.2 32.0 Td (llama3.2) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 140.2 23.0 Td (F2) Tj ET
+0.320 0.650 0.860 rg 137.3 44.0 24.2 35.4 re f
+0 0 0 rg BT /F1 6.5 Tf 137.3 82.4 Td (188s) Tj ET
+0.880 0.360 0.260 rg 163.0 44.0 24.2 82.6 re f
+0 0 0 rg BT /F1 6.5 Tf 163.0 129.6 Td (440s) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 211.5 32.0 Td (llama3.2) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 211.5 23.0 Td (F3) Tj ET
+0.320 0.650 0.860 rg 208.7 44.0 24.2 35.5 re f
+0 0 0 rg BT /F1 6.5 Tf 208.7 82.5 Td (189s) Tj ET
+0.70 0.00 0.12 rg BT /F1 6.5 Tf 234.3 47.0 Td (N/A) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 282.8 32.0 Td (qwen2.5) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 282.8 23.0 Td (F1) Tj ET
+0.320 0.650 0.860 rg 280.0 44.0 24.2 9.0 re f
+0 0 0 rg BT /F1 6.5 Tf 280.0 56.0 Td (48s) Tj ET
+0.880 0.360 0.260 rg 305.7 44.0 24.2 10.5 re f
+0 0 0 rg BT /F1 6.5 Tf 305.7 57.5 Td (56s) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 354.2 32.0 Td (qwen2.5) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 354.2 23.0 Td (F2) Tj ET
+0.320 0.650 0.860 rg 351.3 44.0 24.2 43.3 re f
+0 0 0 rg BT /F1 6.5 Tf 351.3 90.3 Td (230s) Tj ET
+0.70 0.00 0.12 rg BT /F1 6.5 Tf 377.0 47.0 Td (N/A) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 425.5 32.0 Td (qwen2.5) Tj ET
+0 0 0 rg BT /F1 7.5 Tf 425.5 23.0 Td (F3) Tj ET
+0.320 0.650 0.860 rg 422.7 44.0 24.2 27.2 re f
+0 0 0 rg BT /F1 6.5 Tf 422.7 74.2 Td (145s) Tj ET
+0.880 0.360 0.260 rg 448.3 44.0 24.2 135.8 re f
+0 0 0 rg BT /F1 6.5 Tf 448.3 182.8 Td (723s) Tj ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3007
+%%EOF
