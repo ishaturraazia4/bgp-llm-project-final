@@ -1,0 +1,13 @@
+{
+  "scenario_id": "RT-F1-002",
+  "condition": "RT",
+  "fault_class": "F1",
+  "topology": "topo3",
+  "router": "r2",
+  "config_change": "router bgp 200\n neighbor 192.168.23.3 remote-as 64999",
+  "claimed_effect": "Sets remote-as on r2 for neighbor 192.168.23.3 to mismatched ASN 64999 instead of 300.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "Neighbor 192.168.23.3 state is Idle or Active (not Established)"
+  }
+}

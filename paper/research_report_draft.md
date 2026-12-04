@@ -8,9 +8,16 @@
 - **Research Question:** Can a locally-run LLM (via Ollama) generate experimentally valid BGP misconfiguration scenarios that add useful behavioral diversity beyond template-based generation, for training anomaly detectors?
 
 ## 2. Related Work
-- *BGPFuzz* and automated BGP fault mutation frameworks (to be expanded in Step 3).
-- LLMs for network configuration synthesis and verification.
-- Positioning: Controlled experimental comparison across T, RT, LLM-S, and LLM-U.
+## 2. Related Work
+
+### 2.1 Automated BGP Fault Injection and Fuzzing
+Prior research on BGP robustness relies primarily on rule-based mutation and grammar-guided fuzzing. Notably, **BGPFuzz** and similar configuration mutation frameworks systematically perturb BGP policy parameters, filters, and session attributes to uncover implementation bugs or policy violations. While deterministic and randomized template mutations (`T` and `RT`) guarantee syntactic adherence to a predefined grammar, their behavioral diversity is bounded by manually authored mutation rules.
+
+### 2.2 LLMs for Network Configuration Synthesis and Verification
+Recent studies explore Large Language Models for translating high-level network intents into router configurations (e.g., Cisco IOS, FRRouting) and diagnosing routing errors. However, LLMs frequently hallucinate unsupported CLI syntax, generate configurations that parse cleanly yet fail to trigger the intended control-plane state, or require iterative verifier feedback loops to achieve operational validity.
+
+### 2.3 Research Gap and Positioning
+Unlike prior work that evaluates LLM configuration synthesis in isolation or relies solely on static syntax checks, our work establishes a **controlled four-condition experimental comparison** (`T`, `RT`, `LLM-S`, and `LLM-U`) validated inside a live Containerlab + FRRouting testbed. By logging every generation attempt—including syntax rejections, semantic misses, and bounded repair loops—we quantify whether small locally-hosted LLMs provide measurable behavioral diversity and downstream anomaly-detection gains over template baselines.
 
 ## 3. Problem Formulation
 - Scenario formalism: $S = (T, C_0, I, \Delta C, O, R)$

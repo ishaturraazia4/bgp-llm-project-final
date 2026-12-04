@@ -1,0 +1,13 @@
+{
+  "scenario_id": "RT-F2-001",
+  "condition": "RT",
+  "fault_class": "F2",
+  "topology": "topo3",
+  "router": "r3",
+  "config_change": "ip prefix-list RT_FILTER_14 seq 5 deny 10.100.0.0/24\nip prefix-list RT_FILTER_14 seq 10 permit 0.0.0.0/0 le 32\nrouter bgp 300\n address-family ipv4 unicast\n  neighbor 192.168.23.2 prefix-list RT_FILTER_14 in",
+  "claimed_effect": "Applies randomized prefix-list RT_FILTER_14 on r3 blocking legitimate prefix 10.100.0.0/24.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast",
+    "expected": "Prefix 10.100.0.0/24 is missing on r3"
+  }
+}

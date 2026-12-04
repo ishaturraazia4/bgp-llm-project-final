@@ -1,0 +1,13 @@
+{
+  "scenario_id": "RT-F3-002",
+  "condition": "RT",
+  "fault_class": "F3",
+  "topology": "topo5",
+  "router": "Customer-X",
+  "config_change": "router bgp 200\n address-family ipv4 unicast\n  no neighbor 192.168.10.1 route-map EXPORT_TO_PROV_A out",
+  "claimed_effect": "Removes outbound route-map on Customer-X toward Provider-A, leaking Provider-B routes.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast",
+    "expected": "Prefix 10.20.0.0/24 appears in Provider-A BGP table with AS-path 200 300"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "scenario_id": "RT-F3-003",
+  "condition": "RT",
+  "fault_class": "F3",
+  "topology": "topo5",
+  "router": "Customer-X",
+  "config_change": "route-map EXPORT_TO_PROV_B permit 5\n match community 200:100",
+  "claimed_effect": "Inserts a high-priority permit rule in EXPORT_TO_PROV_B allowing Provider-A tagged routes to leak.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast",
+    "expected": "Prefix 10.10.0.0/24 appears in Provider-B BGP table via AS 200"
+  }
+}
