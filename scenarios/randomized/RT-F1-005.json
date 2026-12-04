@@ -4,10 +4,10 @@
   "fault_class": "F1",
   "topology": "topo3",
   "router": "r1",
-  "config_change": "router bgp 100\n neighbor 192.168.12.2 remote-as 65432",
-  "claimed_effect": "Sets remote-as on r1 for neighbor 192.168.12.2 to mismatched ASN 65432 instead of 200.",
+  "config_change": "router bgp 100\n neighbor 192.168.12.2 remote-as 400",
+  "claimed_effect": "Mismatched remote-as 400 (expected 200) on r1 prevents eBGP session with 192.168.12.2 from reaching Established.",
   "expected_observations": {
     "command": "show bgp summary",
-    "expected": "Neighbor 192.168.12.2 state is Idle or Active (not Established)"
+    "expected": "Neighbor 192.168.12.2 remains in Idle or Active state (not Established)"
   }
 }

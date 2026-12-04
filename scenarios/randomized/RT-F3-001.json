@@ -3,11 +3,11 @@
   "condition": "RT",
   "fault_class": "F3",
   "topology": "topo5",
-  "router": "Customer-X",
-  "config_change": "router bgp 200\n address-family ipv4 unicast\n  no neighbor 192.168.20.3 route-map EXPORT_TO_PROV_B out",
-  "claimed_effect": "Removes outbound route-map on Customer-X toward Provider-B, leaking Provider-A routes.",
+  "router": "cx",
+  "config_change": "ip prefix-list LEAK_ALL seq 5 permit 0.0.0.0/0 le 32\nrouter bgp 300\n address-family ipv4 unicast\n  neighbor 192.168.23.1 prefix-list LEAK_ALL out\n exit-address-family",
+  "claimed_effect": "Export filter relaxation on cx leaks transit prefix 10.10.0.0/24 between providers pa and pb.",
   "expected_observations": {
     "command": "show bgp ipv4 unicast",
-    "expected": "Prefix 10.10.0.0/24 appears in Provider-B BGP table with AS-path 200 100"
+    "expected": "pb (192.168.23.1) learns 10.10.0.0/24 with AS-path 300 100"
   }
 }
